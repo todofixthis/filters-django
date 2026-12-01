@@ -123,7 +123,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # renovate: datasource=npm depName=renovate
-      RENOVATE_VERSION: 45.1.1
+      RENOVATE_VERSION: 45.3.2
 
     steps:
       - name: Clone repo
