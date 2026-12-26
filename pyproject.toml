@@ -18,6 +18,10 @@ keywords = [
     "extension filters",
     "filters",
 ]
+
+# Leave out `Development Status`: the version's pre-release segment states it,
+# and a hand-kept classifier goes stale (see
+# https://github.com/todofixthis/cookiecutter-py/blob/main/docs/adr/023-leave-the-development-status-classifier-out-of-generated-projects.md).
 classifiers = [
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -27,7 +31,7 @@ dependencies = [
     "Django >= 5.2",
     # 4.0 is the first release whose BaseFilter is typed (py.typed, generic
     # over its output type).
-    "phx-filters >= 4.0.0a2",
+    "phx-filters >= 4.0.0b1",
 ]
 
 # https://filters.readthedocs.io/en/latest/extensions.html#registering-your-filters
@@ -71,6 +75,10 @@ ci = [
 
 [tool.autohooks]
 mode = "pythonpath"
+# Comment on an entry here, above `pre-commit`, never inside the array:
+# `autohooks activate --force` rewrites the array sorted onto one line,
+# dropping any comment inside it. Hooks run in list order, but that sort
+# discards the order, so no hook may rely on running before another.
 pre-commit = [
     "autohooks.plugins.black",
     "autohooks.plugins.mypy",
@@ -154,3 +162,6 @@ system-certs = true
 # todofixthis/cookiecutter-py). Exempt one package with
 # `exclude-newer-package = { <package> = false }`.
 exclude-newer = "3 days"
+# todofixthis releases skip the wait (ADR 030 in todofixthis/cookiecutter-py),
+# so these exemptions stay once a release is 3 days old.
+exclude-newer-package = { phx-class-registry = false, phx-filters = false }
