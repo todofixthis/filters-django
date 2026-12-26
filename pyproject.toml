@@ -31,7 +31,7 @@ dependencies = [
     "Django >= 5.2",
     # 4.0 is the first release whose BaseFilter is typed (py.typed, generic
     # over its output type).
-    "phx-filters >= 4.0.0a2",
+    "phx-filters >= 4.0.0b1",
 ]
 
 # https://filters.readthedocs.io/en/latest/extensions.html#registering-your-filters
