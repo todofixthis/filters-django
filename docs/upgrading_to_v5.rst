@@ -16,10 +16,11 @@ problems in different words.
 
 Django Filters v5 requires phx-filters v4
 -----------------------------------------
-Django Filters v5 depends on ``phx-filters >= 4.0.0a2``. v4 accepted
+Django Filters v5 depends on ``phx-filters >= 4.0.0b1``. v4 accepted
 ``phx-filters >= 3.4.0``. Installing Django Filters v5 upgrades
-``phx-filters`` to v4, which has breaking changes of its own and adds a
-runtime dependency on ``typing-extensions``.
+``phx-filters`` to v4, which has breaking changes of its own. It adds a
+runtime dependency on ``typing-extensions``, and moves ``python-dateutil``
+and ``phx-class-registry`` to a new major version each.
 
 Your ``Model`` filters need no changes for phx-filters v4. Other code that
 uses phx-filters may: for example, ``some_filter | None`` now raises this
@@ -119,3 +120,36 @@ now reads::
 If code or a log alert matches on ``ValueError`` here, match on ``TypeError``
 instead. The fix for the predicate itself is unchanged: pass only predicates
 that return a ``QuerySet``.
+
+5.0.0b1: phx-filters 4.0.0b1 is required
+----------------------------------------
+Django Filters 5.0.0a1 accepted ``phx-filters >= 4.0.0a2``. Django Filters 5.0.0b1 requires
+``phx-filters >= 4.0.0b1``, so upgrading from 5.0.0a1 also upgrades
+phx-filters.
+
+phx-filters 4.0.0b1 requires ``python-dateutil>=4,<5`` and
+``phx-class-registry>=6,<7``. phx-filters 4.0.0a2 required ``>=2,<3`` and
+``>=5,<6``. If your project, or a package it depends on, caps either package
+below the new version, the upgrade conflicts with that package. What you see
+depends on the tool:
+
+- ``uv add`` fails with ``No solution found when resolving dependencies``, and
+  names the package that holds the cap.
+- pip fails with ``ResolutionImpossible`` only if the cap is in the same
+  command, for example through ``-r requirements.txt``.
+- Otherwise pip installs Django Filters 5.0.0b1 and prints
+  ``ERROR: pip's dependency resolver does not currently take into account all
+  the packages that are installed``. ``pip check`` then names the package it
+  broke.
+- ``uv pip install`` installs it and prints nothing. ``uv pip check`` then
+  names the package it broke.
+
+To fix it, upgrade or loosen the package that holds the cap, then install
+Django Filters 5.0.0b1. If no release of that package lifts the cap, stay on the
+alphas until one does::
+
+   pip install 'phx-filters-django==5.0.0a1' 'phx-filters==4.0.0a2'
+
+phx-filters' guide,
+`Upgrading to Filters v4 <https://filters.readthedocs.io/en/latest/upgrading_to_v4.html>`_,
+lists both dependency changes.
