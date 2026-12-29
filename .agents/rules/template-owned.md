@@ -1,9 +1,11 @@
 ---
 paths:
+  - ".agents/rules/github-workflows.md"
   - ".agents/rules/template-owned.md"
   - ".agents/rules/testing.md"
   - ".agents/skills/release/SKILL.md"
   - ".agents/skills/rotate-python-versions/SKILL.md"
+  - ".claude/rules/github-workflows.md"
   - ".claude/rules/template-owned.md"
   - ".claude/rules/testing.md"
   - ".claude/settings.json"
